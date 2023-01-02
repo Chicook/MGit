@@ -20,7 +20,7 @@ android {
 
         vectorDrawables.useSupportLibrary = true
 
-        versionCode 227
+        versionCode 240
         versionName "1.7.0"
     }
 
@@ -104,4 +104,8 @@ dependencies {
     testImplementation 'junit:junit:4.12'
     testImplementation 'org.robolectric:robolectric:3.5'
     testImplementation 'org.robolectric:shadows-support-v4:3.4-rc2'
+}
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
 }
